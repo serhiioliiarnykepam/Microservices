@@ -7,6 +7,7 @@ import com.microservice.songservice.dto.SongRequest;
 import com.microservice.songservice.dto.SongResponse;
 import com.microservice.songservice.service.SongService;
 import jakarta.validation.Valid;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -28,7 +29,7 @@ public class SongController
 		this.songService = songService;
 	}
 
-	@PostMapping
+	@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Map<String, Long>> create(@Valid @RequestBody SongRequest request)
 	{
 		return ResponseEntity.ok(Map.of("id", songService.create(request)));

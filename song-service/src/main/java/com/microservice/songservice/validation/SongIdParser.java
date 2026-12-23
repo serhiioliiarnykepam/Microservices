@@ -11,15 +11,18 @@ public final class SongIdParser
 
 	private static final Pattern DIGITS = Pattern.compile("[0-9]+");
 
-	private static final String INVALID_ID = "ID must be a positive integer";
-
 	private SongIdParser()
 	{
 	}
 
 	public static List<Long> parseCsv(String csv)
 	{
-		if (csv == null || csv.isBlank() || csv.length() > MAX_CSV_LENGTH)
+		if (csv != null && csv.length() > MAX_CSV_LENGTH)
+		{
+			throw new InvalidRequestException("CSV string is too long: received " + csv.length()
+					+ " characters, maximum allowed is " + MAX_CSV_LENGTH);
+		}
+		if (csv == null || csv.isBlank())
 		{
 			throw new InvalidRequestException(
 					"ID list must be a non-empty comma-separated list no longer than 200 characters");
@@ -27,17 +30,23 @@ public final class SongIdParser
 		Set<Long> ids = new LinkedHashSet<>();
 		for (String value : csv.split(",", -1))
 		{
-			ids.add(parse(value.trim()));
+			String id = value.trim();
+			ids.add(parse(id, "Invalid ID format: '" + id + "'. Only positive integers are allowed"));
 		}
 		return List.copyOf(ids);
 	}
 
 	public static long parse(String value)
 	{
+		return parse(value, "Invalid value '" + value + "' for ID. Must be a positive integer");
+	}
+
+	private static long parse(String value, String errorMessage)
+	{
 		if (value == null || !DIGITS.matcher(value)
 		                            .matches())
 		{
-			throw new InvalidRequestException(INVALID_ID);
+			throw new InvalidRequestException(errorMessage);
 		}
 		try
 		{
@@ -49,8 +58,8 @@ public final class SongIdParser
 		}
 		catch (NumberFormatException exception)
 		{
-			throw new InvalidRequestException(INVALID_ID);
+			throw new InvalidRequestException(errorMessage);
 		}
-		throw new InvalidRequestException(INVALID_ID);
+		throw new InvalidRequestException(errorMessage);
 	}
 }

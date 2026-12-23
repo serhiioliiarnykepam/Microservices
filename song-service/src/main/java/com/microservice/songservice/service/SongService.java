@@ -27,7 +27,7 @@ public class SongService
 	{
 		if (repository.existsById(request.id()))
 		{
-			throw new ConflictException("Song metadata with ID=" + request.id() + " already exists");
+			throw new ConflictException("Metadata for resource ID=" + request.id() + " already exists");
 		}
 
 		Song song = createSong(request);
@@ -43,7 +43,7 @@ public class SongService
 
 		return repository.findById(id)
 						 .map(SongService::toResponse)
-						 .orElseThrow(() -> new NotFoundException("Song metadata with ID=" + id + " not found"));
+						 .orElseThrow(() -> new NotFoundException("Song metadata for ID=" + id + " not found"));
 	}
 
 	@Transactional
