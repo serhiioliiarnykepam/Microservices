@@ -4,7 +4,7 @@ import java.util.Map;
 
 import com.microservice.resourceservice.audio.Mp3MetadataExtractor;
 import com.microservice.resourceservice.dto.DeletedIdsResponse;
-import com.microservice.resourceservice.service.ResourceService;
+import com.microservice.resourceservice.facade.ResourceFacade;
 import org.springframework.http.HttpHeaders;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -22,11 +22,11 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/resources")
 public class ResourceController
 {
-	private final ResourceService resourceService;
+	private final ResourceFacade resourceFacade;
 
-	public ResourceController(ResourceService resourceService)
+	public ResourceController(ResourceFacade resourceFacade)
 	{
-		this.resourceService = resourceService;
+		this.resourceFacade = resourceFacade;
 	}
 
 	@PostMapping
@@ -34,7 +34,7 @@ public class ResourceController
 			@RequestHeader(value = HttpHeaders.CONTENT_TYPE) String contentType,
 			@RequestBody byte[] content)
 	{
-		return ResponseEntity.ok(Map.of("id", resourceService.create(contentType, content)));
+		return ResponseEntity.ok(resourceFacade.create(contentType, content));
 	}
 
 	@GetMapping("/{id}")
@@ -42,12 +42,12 @@ public class ResourceController
 	{
 		return ResponseEntity.ok()
 							 .contentType(MediaType.valueOf(Mp3MetadataExtractor.MP3_MEDIA_TYPE))
-							 .body(resourceService.get(id));
+							 .body(resourceFacade.get(id));
 	}
 
 	@DeleteMapping
 	public ResponseEntity<DeletedIdsResponse> delete(@RequestParam String id)
 	{
-		return ResponseEntity.ok(new DeletedIdsResponse(resourceService.delete(id)));
+		return ResponseEntity.ok(resourceFacade.delete(id));
 	}
 }

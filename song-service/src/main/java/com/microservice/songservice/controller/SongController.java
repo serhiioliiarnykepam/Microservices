@@ -5,7 +5,7 @@ import java.util.Map;
 import com.microservice.songservice.dto.DeletedIdsResponse;
 import com.microservice.songservice.dto.SongRequest;
 import com.microservice.songservice.dto.SongResponse;
-import com.microservice.songservice.service.SongService;
+import com.microservice.songservice.facade.SongFacade;
 import jakarta.validation.Valid;
 import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
@@ -22,28 +22,28 @@ import org.springframework.web.bind.annotation.RestController;
 @RequestMapping("/songs")
 public class SongController
 {
-	private final SongService songService;
+	private final SongFacade songFacade;
 
-	public SongController(SongService songService)
+	public SongController(SongFacade songFacade)
 	{
-		this.songService = songService;
+		this.songFacade = songFacade;
 	}
 
 	@PostMapping(consumes = MediaType.APPLICATION_JSON_VALUE)
 	public ResponseEntity<Map<String, Long>> create(@Valid @RequestBody SongRequest request)
 	{
-		return ResponseEntity.ok(Map.of("id", songService.create(request)));
+		return ResponseEntity.ok(songFacade.create(request));
 	}
 
 	@GetMapping("/{id}")
 	public ResponseEntity<SongResponse> get(@PathVariable String id)
 	{
-		return ResponseEntity.ok(songService.get(id));
+		return ResponseEntity.ok(songFacade.get(id));
 	}
 
 	@DeleteMapping
 	public ResponseEntity<DeletedIdsResponse> delete(@RequestParam String id)
 	{
-		return ResponseEntity.ok(new DeletedIdsResponse(songService.delete(id)));
+		return ResponseEntity.ok(songFacade.delete(id));
 	}
 }
