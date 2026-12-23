@@ -1,4 +1,4 @@
-package com.microservice.resourceservice.validation;
+package com.microservice.resourceservice.parser;
 
 import java.util.LinkedHashSet;
 import java.util.List;

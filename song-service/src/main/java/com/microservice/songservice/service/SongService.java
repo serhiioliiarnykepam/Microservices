@@ -10,7 +10,7 @@ import com.microservice.songservice.exception.ConflictException;
 import com.microservice.songservice.exception.NotFoundException;
 import com.microservice.songservice.model.Song;
 import com.microservice.songservice.repository.SongRepository;
-import com.microservice.songservice.validation.SongIdParser;
+import com.microservice.songservice.parser.SongIdParser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 

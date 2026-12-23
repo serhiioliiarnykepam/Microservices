@@ -1,4 +1,4 @@
-package com.microservice.songservice.validation;
+package com.microservice.songservice.parser;
 
 import java.util.LinkedHashSet;
 import java.util.List;

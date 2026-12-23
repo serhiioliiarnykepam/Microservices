@@ -11,7 +11,7 @@ import com.microservice.resourceservice.client.SongMetadataRequest;
 import com.microservice.resourceservice.exception.NotFoundException;
 import com.microservice.resourceservice.model.Resource;
 import com.microservice.resourceservice.repository.ResourceRepository;
-import com.microservice.resourceservice.validation.ResourceIdParser;
+import com.microservice.resourceservice.parser.ResourceIdParser;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
