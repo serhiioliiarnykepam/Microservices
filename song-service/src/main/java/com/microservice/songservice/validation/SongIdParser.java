@@ -5,6 +5,8 @@ import java.util.List;
 import java.util.Set;
 import java.util.regex.Pattern;
 
+import com.microservice.songservice.exception.InvalidRequestException;
+
 public final class SongIdParser
 {
 	private static final int MAX_CSV_LENGTH = 200;
@@ -20,7 +22,7 @@ public final class SongIdParser
 		if (csv != null && csv.length() > MAX_CSV_LENGTH)
 		{
 			throw new InvalidRequestException("CSV string is too long: received " + csv.length()
-					+ " characters, maximum allowed is " + MAX_CSV_LENGTH);
+											  + " characters, maximum allowed is " + MAX_CSV_LENGTH);
 		}
 		if (csv == null || csv.isBlank())
 		{
@@ -44,7 +46,7 @@ public final class SongIdParser
 	private static long parse(String value, String errorMessage)
 	{
 		if (value == null || !DIGITS.matcher(value)
-		                            .matches())
+									.matches())
 		{
 			throw new InvalidRequestException(errorMessage);
 		}

@@ -1,11 +1,8 @@
-package com.microservice.resourceservice.controller;
+package com.microservice.resourceservice.exception;
 
 import java.util.Map;
 
-import com.microservice.resourceservice.audio.InvalidMp3Exception;
 import com.microservice.resourceservice.dto.ErrorResponse;
-import com.microservice.resourceservice.service.NotFoundException;
-import com.microservice.resourceservice.validation.InvalidRequestException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.http.converter.HttpMessageNotReadableException;

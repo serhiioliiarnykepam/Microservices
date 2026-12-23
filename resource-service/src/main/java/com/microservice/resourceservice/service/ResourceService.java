@@ -8,6 +8,7 @@ import com.microservice.resourceservice.audio.Mp3Metadata;
 import com.microservice.resourceservice.audio.Mp3MetadataExtractor;
 import com.microservice.resourceservice.client.SongClient;
 import com.microservice.resourceservice.client.SongMetadataRequest;
+import com.microservice.resourceservice.exception.NotFoundException;
 import com.microservice.resourceservice.model.Resource;
 import com.microservice.resourceservice.repository.ResourceRepository;
 import com.microservice.resourceservice.validation.ResourceIdParser;

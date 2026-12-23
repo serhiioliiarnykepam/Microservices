@@ -4,7 +4,8 @@ import java.io.ByteArrayInputStream;
 import java.io.IOException;
 import java.util.Locale;
 
-import com.microservice.resourceservice.validation.InvalidRequestException;
+import com.microservice.resourceservice.exception.InvalidMp3Exception;
+import com.microservice.resourceservice.exception.InvalidRequestException;
 import org.apache.tika.Tika;
 import org.apache.tika.exception.TikaException;
 import org.apache.tika.metadata.Metadata;
